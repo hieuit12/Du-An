@@ -1,0 +1,84 @@
+<mvc:View controllerName="com.sap341.smartwarehouse.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:layout="sap.ui.layout">
+    <Page id="dashboardPage" showHeader="false" backgroundDesign="Transparent">
+        <content>
+            <VBox class="sapUiMediumMargin animateFadeIn">
+                <!-- Header Section -->
+                <VBox class="sapUiSmallMarginBottom">
+                    <Title text="{i18n>dashboardInsights}" level="H1" titleStyle="H1" class="sapUiTinyMarginBottom" />
+                    <Text text="{i18n>welcomeMessage}" class="sapUiSmallMarginBottom" />
+                </VBox>
+
+                <!-- KPI Section -->
+                <layout:Grid containerQuery="true" defaultSpan="XL3 L3 M6 S12" class="sapUiSmallMarginBottom">
+                    <VBox class="tileLayout sapUiContentPadding">
+                        <Title text="{i18n>catalogSize}" level="H4" />
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <Text text="{TotalMaterials}" class="kpiValue sapUiSmallMarginTop" />
+                            <core:Icon xmlns:core="sap.ui.core" src="sap-icon://product" size="2rem" color="Default" />
+                        </HBox>
+                    </VBox>
+                    <VBox class="tileLayout sapUiContentPadding" style="border-left-color: #34b53a;">
+                        <Title text="{i18n>itemsInWarehouse}" level="H4" />
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <Text text="{TotalStock}" class="kpiValue sapUiSmallMarginTop" />
+                            <core:Icon xmlns:core="sap.ui.core" src="sap-icon://inventory" size="2rem" color="Positive" />
+                        </HBox>
+                    </VBox>
+                    <VBox class="tileLayout sapUiContentPadding" style="border-left-color: #ff3b30;">
+                        <Title text="{i18n>criticalItems}" level="H4" />
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <Text text="{LowStockCount}" class="kpiValue sapUiSmallMarginTop" />
+                            <core:Icon xmlns:core="sap.ui.core" src="sap-icon://alert" size="2rem" color="Negative" />
+                        </HBox>
+                    </VBox>
+                    <VBox class="tileLayout sapUiContentPadding" style="border-left-color: #ff9500;">
+                        <Title text="{i18n>activeSites}" level="H4" />
+                        <HBox alignItems="Center" justifyContent="SpaceBetween">
+                            <Text text="{TotalPlants}" class="kpiValue sapUiSmallMarginTop" />
+                            <core:Icon xmlns:core="sap.ui.core" src="sap-icon://factory" size="2rem" color="Critical" />
+                        </HBox>
+                    </VBox>
+                </layout:Grid>
+
+                <!-- Quick Actions -->
+                <VBox class="glassContainer sapUiContentPadding sapUiSmallMarginBottom">
+                    <Title text="{i18n>quickActions}" level="H3" class="sapUiSmallMarginBottom" />
+                    <HBox gap="1rem" wrap="Wrap">
+                        <Button text="{i18n>btnAddMaterial}" type="Emphasized" icon="sap-icon://add" press="onNavToMaterialList" />
+                        <Button text="{i18n>btnGoodsReceipt}" icon="sap-icon://add-product" press="onNavToStockList" />
+                        <Button text="{i18n>historyTitle}" icon="sap-icon://history" press="onNavToHistory" />
+                    </HBox>
+                </VBox>
+
+                <!-- Recent Activity -->
+                <Table id="recentActivityTable" items="{path: '/HistorySet', sorter: {path: 'PostingDate', descending: true}, length: 5}" class="glassContainer">
+                    <headerToolbar>
+                        <OverflowToolbar style="Clear">
+                            <Title text="{i18n>recentActivity}" level="H3" />
+                            <ToolbarSpacer />
+                            <Button icon="sap-icon://full-screen" type="Transparent" press="onNavToHistory" />
+                        </OverflowToolbar>
+                    </headerToolbar>
+                    <columns>
+                        <Column><Text text="{i18n>materialId}" /></Column>
+                        <Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>postingDate}" /></Column>
+                        <Column hAlign="End"><Text text="{i18n>quantity}" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Navigation" press="onNavToHistory">
+                            <cells>
+                                <ObjectIdentifier title="{MaterialId}" text="{MaterialName}" />
+                                <Text text="{path: 'PostingDate', type: 'sap.ui.model.type.Date', formatOptions: { pattern: 'dd/MM/yyyy' }}" />
+                                <ObjectNumber number="{parts: [{path: 'Quantity'}, {path: 'MovementType'}], formatter: '.formatter.formattedHistoryQuantity'}" unit="{BaseUnit}" state="Information" />
+                            </cells>
+                        </ColumnListItem>
+                    </items>
+                </Table>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
